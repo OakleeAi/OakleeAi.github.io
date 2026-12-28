@@ -15,6 +15,17 @@ video{width:min(360px,92vw);border-radius:18px;background:#000}
 <body>
 <h1>Sample UGC product video</h1>
 <p>A finished Oaklee AI product video. This sample is silent.</p>
-<video controls playsinline src="nova_01_honey_oud.mp4"></video>
+<video id="v" controls playsinline></video>
+<script>
+fetch('video.b64.txt').then(r => r.text()).then(b64 => {
+  const bin = atob(b64.trim());
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([bytes], {type: 'video/mp4'}));
+  document.getElementById('v').src = url;
+}).catch(() => {
+  document.querySelector('p').textContent = 'The sample video could not be loaded.';
+});
+</script>
 </body>
 </html>
